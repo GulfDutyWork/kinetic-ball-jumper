@@ -407,17 +407,17 @@
 <body>
 <div id="adLayout">
 
-  <!-- LEFT rail (desktop): AdSense display unit, 160x600 / 300x600.
-       To go live, fill publisherId + slots.left in the KBJ_ADS config
-       at the bottom of this file. -->
-  <aside class="adSlot adRail" id="adLeft" data-ad-position="left" data-ad-slot="REPLACE_LEFT_SLOT_ID" aria-label="Advertisement">
+  <!-- LEFT rail (desktop): live AdSense responsive display unit.
+       Publisher and slot IDs are set in the KBJ_ADS config at the
+       bottom of this file. -->
+  <aside class="adSlot adRail" id="adLeft" data-ad-position="left" data-ad-slot="5626162813" aria-label="Advertisement">
     <span class="adLabel">Advertisement</span>
     <div class="adPlaceholder"><b>Ad Space</b><small>Left skyscraper<br>AdSense slot ready</small></div>
   </aside>
 
   <div id="gameCol">
     <!-- TOP banner (mobile): AdSense responsive banner above the game -->
-    <div class="adSlot adBanner" id="adTop" data-ad-position="top" data-ad-slot="REPLACE_TOP_SLOT_ID" aria-label="Advertisement">
+    <div class="adSlot adBanner" id="adTop" data-ad-position="top" data-ad-slot="2999999477" aria-label="Advertisement">
       <span class="adLabel">Advertisement</span>
       <div class="adPlaceholder"><b>Ad Space · Top banner</b></div>
     </div>
@@ -596,14 +596,14 @@
 
     <!-- BOTTOM banner (mobile): lazy-loaded, below the game so it never
          covers the SLAM / BOOST controls -->
-    <div class="adSlot adBanner" id="adBottom" data-ad-position="bottom" data-ad-slot="REPLACE_BOTTOM_SLOT_ID" aria-label="Advertisement">
+    <div class="adSlot adBanner" id="adBottom" data-ad-position="bottom" data-ad-slot="9373836139" aria-label="Advertisement">
       <span class="adLabel">Advertisement</span>
       <div class="adPlaceholder"><b>Ad Space · Bottom banner</b></div>
     </div>
   </div><!-- /#gameCol -->
 
   <!-- RIGHT rail (desktop): AdSense display unit, 160x600 / 300x600 -->
-  <aside class="adSlot adRail" id="adRight" data-ad-position="right" data-ad-slot="REPLACE_RIGHT_SLOT_ID" aria-label="Advertisement">
+  <aside class="adSlot adRail" id="adRight" data-ad-position="right" data-ad-slot="3359092121" aria-label="Advertisement">
     <span class="adLabel">Advertisement</span>
     <div class="adPlaceholder"><b>Ad Space</b><small>Right skyscraper<br>AdSense slot ready</small></div>
   </aside>
@@ -2629,13 +2629,12 @@
 </script>
 
 <script>
-/* ================= AdSense display ads =================
-   HOW TO GO LIVE (DuaGuide AdSense account):
-   1. In AdSense, create 4 display ad units: Left, Right, Top, Bottom.
-   2. Paste your publisher ID (ca-pub-...) and the 4 slot IDs below.
-   3. Done — the loader injects adsbygoogle.js async, fills only the
-      slots visible on the current screen (rails on PC, banners on
-      mobile), and lazy-loads each slot as it nears the viewport.
+/* ================= AdSense display ads (LIVE) =================
+   Connected to the DuaGuide AdSense account with 4 responsive
+   display units: Left + Right rails on PC, Mobile Top + Mobile
+   Bottom banners on phones. The loader injects adsbygoogle.js
+   async, fills only the slots visible on the current screen, and
+   lazy-loads each slot as it nears the viewport.
 
    NOTE ON AUTO-REFRESH: ads are intentionally NOT reloaded on a timer.
    Auto-refreshing AdSense units violates AdSense policy and can get
@@ -2643,12 +2642,12 @@
    two live units on every screen size, and AdSense itself rotates
    fresh creatives into each unit. */
 window.KBJ_ADS = {
-  publisherId: "",            // e.g. "ca-pub-1234567890123456"
+  publisherId: "ca-pub-7814721886581131",
   slots: {
-    left:   "",               // desktop left skyscraper slot ID
-    right:  "",               // desktop right skyscraper slot ID
-    top:    "",               // mobile top banner slot ID
-    bottom: ""                // mobile bottom banner slot ID
+    left:   "5626162813",     // desktop left rail — responsive display
+    right:  "3359092121",     // desktop right rail — responsive display
+    top:    "2999999477",     // mobile top banner — responsive display
+    bottom: "9373836139"      // mobile bottom banner — responsive display
   }
 };
 
@@ -2684,9 +2683,10 @@ window.KBJ_ADS = {
     ins.className = "adsbygoogle";
     ins.setAttribute("data-ad-client", cfg.publisherId);
     ins.setAttribute("data-ad-slot", cfg.slots[position]);
-    var isRail = position === "left" || position === "right";
-    ins.setAttribute("data-ad-format", isRail ? "vertical" : "horizontal");
-    ins.setAttribute("data-full-width-responsive", isRail ? "false" : "true");
+    // All four units are responsive display units: AdSense picks the
+    // creative size that fits the reserved rail / banner space.
+    ins.setAttribute("data-ad-format", "auto");
+    ins.setAttribute("data-full-width-responsive", "true");
     el.appendChild(ins);
     // Hide the placeholder only once a real creative fills the slot,
     // so reserved space never collapses or shifts the game.
